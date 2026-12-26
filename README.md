@@ -5,7 +5,7 @@ Status: work in progress.
 `repoforge` is planned as a local-first CLI for creating agent-friendly open
 source repositories with the boring setup already done.
 
-The intended V1 command is:
+The current local CLI command is:
 
 ```sh
 repoforge new <name>
@@ -13,8 +13,15 @@ repoforge new <name>
 
 ## Usage Today
 
-The generator CLI is not implemented yet. Until it is, use the repository as a
-planning and scaffold-design workspace:
+The local generator CLI is implemented. From a checkout, run it directly with
+Node to create and initialize a project scaffold in the current directory:
+
+```sh
+node bin/repoforge.js new my-project
+```
+
+The command works locally without network access. To inspect the project's
+planning and scaffold design, use:
 
 ```sh
 git clone https://github.com/rogerchappel/repoforge.git
@@ -23,9 +30,9 @@ sed -n '1,220p' docs/PRD.md
 sed -n '1,220p' ROADMAP.md
 ```
 
-When implementation starts, the first useful local smoke should create a
-throwaway repository under `/tmp/repoforge-smoke` and verify that scaffold
-variables, git initialization, and generated setup issues are deterministic.
+The executable smoke test creates a temporary project and checks README
+substitution, git initialization, and a generated setup issue. The Node test
+suite also covers scaffold creation and invalid names/destinations.
 
 ## Planned V1
 
@@ -40,24 +47,26 @@ The current PRD scopes `repoforge` around deterministic repository generation:
 
 ## Current State
 
-This repository currently contains the project scaffold, operating docs, and the
-PRD. Product implementation has not started yet.
+This repository contains the local `repoforge new <name>` CLI, its scaffold,
+operating docs, and the PRD. GitHub repository creation and generated issue
+submission are not part of the current CLI command; scaffold issue templates
+are created locally.
 
 The source PRD is at [docs/PRD.md](docs/PRD.md).
 
 ## Verification Target
 
-The planned V1 should be verifiable by generating a fixture repository into
-`/tmp/repoforge-smoke`, confirming variables are replaced, and running the
-project test suite.
+The local generator can be verified with `npm test` and `npm run smoke`; both
+run without creating a GitHub repository or submitting issues.
 
 ## Limitations
 
-- The CLI command is documented as intended behavior, not current behavior.
-- The repository should not be used to create production project scaffolds until
-  implementation and fixture-backed smoke tests exist.
-- GitHub repository creation must remain opt-in and documented before any
-  network side effect is added.
+- The current CLI creates a local scaffold and initializes its git repository;
+  it does not create a GitHub repository or submit issues.
+- Review and customize generated project details before using a scaffold for a
+  production repository.
+- Any future GitHub integration must remain opt-in and document its network
+  side effects.
 
 ## Development
 
